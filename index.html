@@ -3,591 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>GATE SQUARE | ご予約</title>
+<title>GATE SQUARE | 予約</title>
 <style>
-:root{
-  --navy:#101d32;
-  --blue:#315c91;
-  --gold:#b99a61;
-  --bg:#f4f6f9;
-  --text:#172438;
-  --muted:#788497;
-  --line:#e5e9ef;
-  --green:#16866b;
-  --red:#cf5362;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
-  height:76px;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 7%;
-}
-.brand{display:flex;align-items:center;gap:13px}
-.brand-mark{
-  width:42px;height:42px;
-  display:grid;place-items:center;
-  background:var(--navy);
-  color:#fff;border-radius:9px;
-  font-weight:900;font-size:22px;
-}
-.brand-name{font-size:17px;font-weight:900;letter-spacing:3px}
-.brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted)}
-.header-label{font-size:11px;letter-spacing:2px;color:var(--gold)}
-main{width:min(900px,92%);margin:48px auto 80px}
-.hero{margin-bottom:32px}
-.eyebrow{
-  color:var(--gold);font-size:11px;
-  font-weight:800;letter-spacing:4px;
-}
-h1{font-size:clamp(26px,5vw,38px);margin:13px 0}
-.hero p{color:var(--muted);font-size:14px;line-height:2}
-.panel{
-  background:#fff;border:1px solid var(--line);
-  border-radius:17px;padding:28px;
-  margin-bottom:20px;
-  box-shadow:0 8px 30px rgba(20,40,70,.035);
-}
-.section-head{
-  display:flex;align-items:center;gap:13px;
-  margin-bottom:22px;
-}
-.step{
-  width:34px;height:34px;flex:none;
-  display:grid;place-items:center;
-  border-radius:50%;background:var(--navy);
-  color:#fff;font-weight:800;font-size:13px;
-}
-.section-title{font-weight:900;font-size:18px}
-.section-sub{font-size:11px;color:var(--muted);margin-top:4px}
+body{margin:0;background:#f4f6f8;color:#202936;font-family:"Noto Sans JP","Yu Gothic",sans-serif}
+header{background:#fff;border-bottom:1px solid #e5e8ec;padding:22px}
+.head{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800;letter-spacing:2px}
+.logo small{display:block;font-size:10px;color:#8993a0;letter-spacing:3px}
+.head span{font-size:12px;color:#8993a0}
+main{max-width:760px;margin:35px auto;padding:0 15px 50px}
+.intro{margin-bottom:25px}
+.intro small{color:#244b75;font-weight:bold;letter-spacing:3px}
+h1{font-size:30px;margin:8px 0}
+.intro p{font-size:13px;color:#77818d;line-height:1.8}
+.panel{background:white;border:1px solid #e5e8ec;border-radius:13px;padding:25px;margin-bottom:17px}
+h2{font-size:17px;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
 .field{margin-bottom:18px}
-label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}
-input{
-  width:100%;height:49px;padding:0 14px;
-  border:1px solid var(--line);border-radius:9px;
-  background:#fbfcfe;color:var(--text);outline:none;
-}
-input:focus{border-color:var(--blue);background:white}
-.date-heading{
-  display:flex;justify-content:space-between;
-  gap:10px;align-items:center;margin-bottom:12px;
-}
-.hint{font-size:10px;color:var(--muted)}
-.date-scroll{
-  display:flex;gap:9px;overflow-x:auto;
-  padding:5px 2px 15px;
-  scrollbar-width:thin;
-}
-.date-card{
-  flex:0 0 72px;min-height:91px;
-  border:1px solid var(--line);border-radius:11px;
-  background:#fff;color:var(--text);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:5px;
-}
-.date-card.selected{
-  background:var(--navy);color:#fff;
-  border-color:var(--navy);
-}
-.date-card .weekday{font-size:10px;color:var(--muted)}
-.date-card.selected .weekday{color:#cbd8e9}
-.date-card .day{font-size:25px;font-weight:900}
-.date-card .month{font-size:10px}
-.date-card .today{font-size:9px;color:var(--gold)}
-.selected-date{
-  background:#f5f7fa;border-left:3px solid var(--gold);
-  padding:13px 15px;margin:10px 0 20px;
-  font-size:13px;font-weight:800;
-}
-.slot-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:11px;
-}
-.slot{
-  border:1px solid var(--line);border-radius:11px;
-  padding:15px 9px;text-align:center;
-  background:#fff;
-}
-.slot-time{font-size:20px;font-weight:900}
-.slot-duration{font-size:10px;color:var(--muted);margin:5px 0 12px}
-.slot-status{font-size:11px;margin-bottom:10px;color:var(--green)}
-.slot.booked{background:#f6f7f9;color:#9aa3af}
-.slot.booked .slot-status{color:var(--red)}
-.slot button{
-  width:100%;border:0;border-radius:7px;
-  padding:9px 4px;font-size:11px;font-weight:800;
-  background:var(--navy);color:#fff;
-}
-.slot button:disabled{background:#dfe3e8;color:#929ba7;cursor:not-allowed}
-.primary{
-  width:100%;border:0;border-radius:10px;
-  padding:16px;background:var(--navy);
-  color:white;font-weight:900;font-size:14px;
-}
-.primary:hover{background:#263f60}
-.secondary{
-  border:1px solid var(--line);background:#fff;
-  padding:12px 18px;border-radius:9px;
-  color:var(--text);font-weight:800;
-}
-.notice{
-  display:none;padding:13px 15px;border-radius:9px;
-  margin-bottom:17px;font-size:13px;line-height:1.7;
-}
-.notice.error{display:block;background:#fff0f1;color:#b53c4c}
-.notice.success{display:block;background:#eaf8f3;color:#16785f}
-.summary{
-  background:#f7f8fa;border-radius:11px;
-  padding:18px;margin:20px 0;
-}
-.summary-row{
-  display:flex;justify-content:space-between;
-  gap:15px;padding:10px 0;
-  border-bottom:1px solid var(--line);font-size:13px;
-}
-.summary-row:last-child{border:0}
-.summary-row span:first-child{color:var(--muted)}
-.confirm-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-.complete{text-align:center;padding:35px 10px}
-.complete-icon{
-  width:68px;height:68px;border-radius:50%;
-  display:grid;place-items:center;
-  background:#e8f7f1;color:var(--green);
-  font-size:32px;margin:0 auto 20px;
-}
-.complete h2{font-size:25px}
-.complete p{color:var(--muted);font-size:13px;line-height:2}
-footer{
-  background:#fff;border-top:1px solid var(--line);
-  text-align:center;padding:27px 10px;
-  color:var(--muted);font-size:10px;letter-spacing:2px;
-}
-.hidden{display:none!important}
-@media(max-width:650px){
-  header{height:66px;padding:0 4%}
-  .brand-name{font-size:14px}
-  .header-label{font-size:9px}
-  main{margin:30px auto 55px}
-  .panel{padding:19px}
-  .slot-grid{grid-template-columns:repeat(2,1fr)}
-  .confirm-actions{grid-template-columns:1fr}
-}
+.field:last-child{margin-bottom:0}
+input{width:100%;height:48px;border:1px solid #dce1e6;border-radius:8px;padding:0 13px;font-size:15px}
+input:focus{outline:2px solid #d5e2f0;border-color:#244b75}
+.hint{font-size:11px;color:#87919c;line-height:1.8}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{padding:14px 5px;background:white;border:1px solid #dce1e6;border-radius:8px;cursor:pointer}
+.slot strong{display:block;font-size:16px}
+.slot span{display:block;font-size:10px;margin-top:5px;color:#27805b}
+.slot.selected{background:#183b63;color:white;border-color:#183b63}
+.slot.selected span{color:#dce9f7}
+.slot:disabled{background:#f0f2f4;color:#aab1b9;cursor:not-allowed}
+.slot:disabled span{color:#aab1b9}
+.summary{background:#f8f9fa;border:1px solid #e7eaee;border-radius:8px;padding:15px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e5e8ec;font-size:13px}
+.row:last-child{border:0}
+.row span{color:#77818d}
+.row strong{text-align:right;overflow-wrap:anywhere}
+button.main{width:100%;height:54px;background:#183b63;color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;margin-top:18px;cursor:pointer}
+button.main:disabled{opacity:.4;cursor:not-allowed}
+.notice{padding:13px;background:#f4f6f8;border-radius:8px;font-size:11px;color:#77818d;line-height:1.8;margin-top:15px}
+#message{font-size:13px;line-height:1.8;margin-top:15px}
+.success{background:#eaf7ef;color:#17623e;padding:15px;border-radius:8px}
+.error{background:#fff0f0;color:#a52b2b;padding:15px;border-radius:8px}
+#complete{display:none;text-align:center;background:white;border:1px solid #e5e8ec;border-radius:13px;padding:35px 20px}
+#complete h2{font-size:24px}
+#complete p{font-size:13px;line-height:1.9;color:#687481}
+.number{font-size:20px;font-weight:bold;padding:15px;background:#f4f6f8;border-radius:8px}
+footer{text-align:center;color:#929ba5;font-size:11px;padding:25px}
+@media(max-width:550px){.slots{grid-template-columns:repeat(2,1fr)}.panel{padding:19px 15px}h1{font-size:26px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">
-    <div class="brand-mark">G</div>
-    <div>
-      <div class="brand-name">GATE SQUARE</div>
-      <div class="brand-sub">RESERVATION SERVICE</div>
-    </div>
-  </div>
-  <div class="header-label">ONLINE BOOKING</div>
+ <div class="head">
+  <div class="logo">GATE SQUARE<small>RESERVATION SYSTEM</small></div>
+  <span>ご予約専用ページ</span>
+ </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="eyebrow">WELCOME TO GATE SQUARE</div>
-    <h1>ご予約</h1>
-    <p>
-      ご希望の日付と時間を選択してご予約ください。<br>
-      ご予約にはお名前とメールアドレスが必要です。
-    </p>
+ <div class="intro">
+  <small>ONLINE RESERVATION</small>
+  <h1>ご予約</h1>
+  <p>必要事項を入力し、ご希望の日時を選択してください。</p>
+ </div>
+
+ <div id="booking">
+  <section class="panel">
+   <h2>01　お客様情報</h2>
+   <div class="field">
+    <label for="name">お名前</label>
+    <input id="name" type="text" maxlength="60" placeholder="お名前を入力">
+   </div>
+   <div class="field">
+    <label for="email">メールアドレス</label>
+    <input id="email" type="email" placeholder="メールアドレスを入力">
+   </div>
   </section>
 
-  <div id="notice" class="notice"></div>
-
-  <section id="bookingForm">
-    <div class="panel">
-      <div class="section-head">
-        <div class="step">01</div>
-        <div>
-          <div class="section-title">お客様情報</div>
-          <div class="section-sub">CUSTOMER INFORMATION</div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="customerName">お名前</label>
-        <input id="customerName" type="text"
-          maxlength="60" autocomplete="name"
-          placeholder="例：山田 太郎" required>
-      </div>
-
-      <div class="field">
-        <label for="customerEmail">メールアドレス</label>
-        <input id="customerEmail" type="email"
-          maxlength="254" autocomplete="email"
-          placeholder="example@email.com" required>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="section-head">
-        <div class="step">02</div>
-        <div>
-          <div class="section-title">予約日を選択</div>
-          <div class="section-sub">SELECT A DATE</div>
-        </div>
-      </div>
-
-      <div class="date-heading">
-        <strong style="font-size:13px">ご希望の日付</strong>
-        <span class="hint">左右にスワイプできます</span>
-      </div>
-      <div id="dateScroll" class="date-scroll"></div>
-      <div id="selectedDate" class="selected-date"></div>
-    </div>
-
-    <div class="panel">
-      <div class="section-head">
-        <div class="step">03</div>
-        <div>
-          <div class="section-title">予約時間を選択</div>
-          <div class="section-sub">SELECT A TIME</div>
-        </div>
-      </div>
-
-      <p class="section-sub" style="line-height:1.8;margin-bottom:17px">
-        予約時間は60分です。次の予約まで10分の入れ替え時間を設けています。
-      </p>
-      <div id="slotGrid" class="slot-grid"></div>
-    </div>
+  <section class="panel">
+   <h2>02　予約日</h2>
+   <label for="date">ご希望の日付</label>
+   <input id="date" type="date">
+   <p class="hint">本日から2か月先まで選択できます。</p>
   </section>
 
-  <section id="confirmSection" class="panel hidden">
-    <div class="section-head">
-      <div class="step">04</div>
-      <div>
-        <div class="section-title">予約内容の確認</div>
-        <div class="section-sub">CONFIRM YOUR BOOKING</div>
-      </div>
-    </div>
-    <div class="summary" id="summary"></div>
-    <p class="section-sub" style="line-height:1.8">
-      内容をご確認のうえ、予約を確定してください。
-    </p>
-    <div class="confirm-actions">
-      <button class="secondary" id="backButton">戻る</button>
-      <button class="primary" id="confirmButton">予約を確定する</button>
-    </div>
+  <section class="panel">
+   <h2>03　予約時間</h2>
+   <div class="slots" id="slots"></div>
+   <div class="notice">
+    ご利用時間は60分です。各予約枠の間には10分間の入替時間があります。<br>
+    ※このページ単体では、他のお客様の予約状況は共有されません。
+   </div>
   </section>
 
-  <section id="completeSection" class="panel hidden">
-    <div class="complete">
-      <div class="complete-icon">✓</div>
-      <div class="eyebrow">BOOKING RECEIVED</div>
-      <h2>予約リクエストを受け付けました</h2>
-      <p id="completeMessage">
-        予約処理の結果を確認しています。
-      </p>
-      <div class="summary" id="completeSummary"></div>
-      <button class="primary" id="newBookingButton">予約画面に戻る</button>
-    </div>
+  <section class="panel">
+   <h2>04　予約内容の確認</h2>
+   <div class="summary">
+    <div class="row"><span>お名前</span><strong id="sName">未入力</strong></div>
+    <div class="row"><span>メールアドレス</span><strong id="sEmail">未入力</strong></div>
+    <div class="row"><span>予約日</span><strong id="sDate">未選択</strong></div>
+    <div class="row"><span>予約時間</span><strong id="sTime">未選択</strong></div>
+    <div class="row"><span>利用時間</span><strong>60分</strong></div>
+   </div>
+   <button class="main" id="reserve" disabled>予約内容を確定する</button>
+   <div id="message"></div>
   </section>
+ </div>
+
+ <section id="complete">
+  <h2>予約内容を確認しました</h2>
+  <p>以下の内容をご確認ください。</p>
+  <div class="number" id="reservationNumber"></div>
+  <p id="completeInfo"></p>
+  <p>この画面の内容は、この端末内での確認用です。<br>
+  予約の共有・正式な受付・メール送信は行われていません。</p>
+  <button class="main" onclick="location.reload()">予約画面に戻る</button>
+ </section>
 </main>
 
-<footer>
-  GATE SQUARE © 2026 ALL RIGHTS RESERVED.
-</footer>
+<footer>© GATE SQUARE</footer>
 
 <script>
-"use strict";
+const times=["10:00","11:10","12:20","13:30","14:40","15:50","17:00","18:10"];
+let selected="";
+const $=id=>document.getElementById(id);
 
-/*
-  この画面はSupabaseを使用しません。
-  予約を実際に保存・確定するには、予約APIの接続が必要です。
-  APIが未設定の場合は、予約完了と偽って表示しません。
-*/
-
-const SLOT_TIMES = [
-  "10:00","11:10","12:20","13:30",
-  "14:40","15:50","17:00","18:10"
-];
-
-/*
-  予約APIを導入したら、ここにAPIのURLを設定してください。
-  API側で予約枠の重複チェックとメール送信を行います。
-*/
-const BOOKING_API_URL = "";
-
-const $ = id => document.getElementById(id);
-
-let selectedDate = "";
-let selectedTime = "";
-let isSubmitting = false;
-
-const dateScroll = $("dateScroll");
-const slotGrid = $("slotGrid");
-const notice = $("notice");
-
-function localDate(date){
-  return [
-    date.getFullYear(),
-    String(date.getMonth()+1).padStart(2,"0"),
-    String(date.getDate()).padStart(2,"0")
-  ].join("-");
+function localDate(d){
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
+const today=new Date();
+today.setHours(0,0,0,0);
+const limit=new Date(today);
+limit.setMonth(limit.getMonth()+2);
+$("date").min=localDate(today);
+$("date").max=localDate(limit);
+$("date").value=localDate(today);
 
-function today(){
-  return localDate(new Date());
+function drawSlots(){
+ selected="";
+ $("slots").innerHTML="";
+ times.forEach(time=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="slot";
+  b.innerHTML="<strong>"+time+"</strong><span>選択する</span>";
+  b.onclick=()=>{
+   selected=time;
+   document.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");
+   b.querySelector("span").textContent="選択中";
+   update();
+  };
+  $("slots").appendChild(b);
+ });
+ update();
 }
-
-function maxDate(){
-  const d = new Date();
-  d.setMonth(d.getMonth()+2);
-  return localDate(d);
+function update(){
+ $("sName").textContent=$("name").value.trim()||"未入力";
+ $("sEmail").textContent=$("email").value.trim()||"未入力";
+ $("sDate").textContent=$("date").value||"未選択";
+ $("sTime").textContent=selected||"未選択";
+ const emailOK=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
+ $("reserve").disabled=!$("name").value.trim()||!emailOK||!$("date").value||!selected;
 }
+["name","email","date"].forEach(id=>$(id).addEventListener("input",update));
+$("date").addEventListener("change",drawSlots);
 
-function dateLabel(value){
-  const d = new Date(value+"T00:00:00");
-  const w = ["日","月","火","水","木","金","土"];
-  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${w[d.getDay()]}）`;
-}
+$("reserve").onclick=()=>{
+ const name=$("name").value.trim();
+ const email=$("email").value.trim();
+ const date=$("date").value;
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!date||!selected){
+  $("message").className="error";
+  $("message").textContent="入力内容をご確認ください。";
+  return;
+ }
+ if(!confirm("この内容でよろしいですか？\n\n"+name+" 様\n"+date+"\n"+selected))return;
 
-function showNotice(message,type="error"){
-  notice.textContent = message;
-  notice.className = "notice "+type;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function clearNotice(){
-  notice.textContent = "";
-  notice.className = "notice";
-}
-
-function isPast(date,time){
-  if(date < today()) return true;
-  if(date > today()) return false;
-  const now = new Date();
-  const [h,m] = time.split(":").map(Number);
-  return h*60+m <= now.getHours()*60+now.getMinutes();
-}
-
-function generateDates(){
-  const start = new Date();
-  const end = new Date();
-  end.setMonth(end.getMonth()+2);
-
-  const weekdays = ["日","月","火","水","木","金","土"];
-  const items = [];
-  const cursor = new Date(start);
-
-  while(cursor <= end){
-    const value = localDate(cursor);
-    items.push({
-      value,
-      day:cursor.getDate(),
-      month:cursor.getMonth()+1,
-      weekday:weekdays[cursor.getDay()],
-      today:value===today()
-    });
-    cursor.setDate(cursor.getDate()+1);
-  }
-
-  dateScroll.innerHTML = items.map(item=>`
-    <button type="button"
-      class="date-card ${item.value===selectedDate?"selected":""}"
-      data-date="${item.value}">
-      <span class="weekday">${item.weekday}曜日</span>
-      <span class="day">${item.day}</span>
-      <span class="month">${item.month}月</span>
-      ${item.today?'<span class="today">TODAY</span>':""}
-    </button>
-  `).join("");
-
-  dateScroll.querySelectorAll("[data-date]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      selectedDate = button.dataset.date;
-      selectedTime = "";
-      generateDates();
-      renderDate();
-      renderSlots();
-    });
-  });
-
-  const active = dateScroll.querySelector(".selected");
-  active?.scrollIntoView({
-    behavior:"auto",block:"nearest",inline:"center"
-  });
-}
-
-function renderDate(){
-  $("selectedDate").textContent =
-    "選択中："+dateLabel(selectedDate);
-}
-
-function renderSlots(){
-  slotGrid.innerHTML = SLOT_TIMES.map(time=>{
-    const past = isPast(selectedDate,time);
-    return `
-      <div class="slot">
-        <div class="slot-time">${time}</div>
-        <div class="slot-duration">60分 + 入替10分</div>
-        <div class="slot-status">${past?"受付終了":"時間を選択"}</div>
-        <button type="button"
-          data-time="${time}" ${past?"disabled":""}>
-          ${past?"受付終了":selectedTime===time?"選択中":"この時間を選択"}
-        </button>
-      </div>
-    `;
-  }).join("");
-
-  slotGrid.querySelectorAll("[data-time]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      selectedTime = button.dataset.time;
-      renderSlots();
-      openConfirmation();
-    });
-  });
-}
-
-function openConfirmation(){
-  clearNotice();
-
-  const name = $("customerName").value.trim();
-  const email = $("customerEmail").value.trim();
-
-  if(!name){
-    showNotice("お名前を入力してください。");
-    $("customerName").focus();
-    return;
-  }
-
-  if(!email || !$("customerEmail").checkValidity()){
-    showNotice("正しいメールアドレスを入力してください。");
-    $("customerEmail").focus();
-    return;
-  }
-
-  if(!selectedDate || !selectedTime){
-    showNotice("予約日と時間を選択してください。");
-    return;
-  }
-
-  $("summary").innerHTML = `
-    <div class="summary-row"><span>お名前</span><strong>${escapeHTML(name)}</strong></div>
-    <div class="summary-row"><span>メールアドレス</span><strong>${escapeHTML(email)}</strong></div>
-    <div class="summary-row"><span>予約日</span><strong>${dateLabel(selectedDate)}</strong></div>
-    <div class="summary-row"><span>予約時間</span><strong>${selectedTime}</strong></div>
-    <div class="summary-row"><span>利用時間</span><strong>60分</strong></div>
-  `;
-
-  $("bookingForm").classList.add("hidden");
-  $("confirmSection").classList.remove("hidden");
-  $("confirmSection").scrollIntoView({behavior:"smooth"});
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#039;"
-  })[char]);
-}
-
-$("backButton").addEventListener("click",()=>{
-  $("confirmSection").classList.add("hidden");
-  $("bookingForm").classList.remove("hidden");
-  $("bookingForm").scrollIntoView({behavior:"smooth"});
-});
-
-$("confirmButton").addEventListener("click",submitBooking);
-
-async function submitBooking(){
-  if(isSubmitting) return;
-
-  const name = $("customerName").value.trim();
-  const email = $("customerEmail").value.trim();
-
-  if(!name || !email || !$("customerEmail").checkValidity()){
-    showNotice("お名前と正しいメールアドレスを確認してください。");
-    return;
-  }
-
-  if(!BOOKING_API_URL){
-    showNotice(
-      "予約受付システムがまだ接続されていません。現在は予約を確定できません。"
-    );
-    return;
-  }
-
-  isSubmitting = true;
-  $("confirmButton").disabled = true;
-  $("confirmButton").textContent = "予約処理中...";
-
-  try{
-    const response = await fetch(BOOKING_API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        name,
-        email,
-        reservation_date:selectedDate,
-        slot_start:selectedTime
-      })
-    });
-
-    const result = await response.json();
-
-    if(!response.ok || !result.success){
-      throw new Error(result.message || "予約を確定できませんでした。");
-    }
-
-    $("confirmSection").classList.add("hidden");
-    $("completeSection").classList.remove("hidden");
-    $("completeSummary").innerHTML = `
-      <div class="summary-row"><span>予約日</span><strong>${dateLabel(selectedDate)}</strong></div>
-      <div class="summary-row"><span>予約時間</span><strong>${selectedTime}</strong></div>
-      <div class="summary-row"><span>お名前</span><strong>${escapeHTML(name)}</strong></div>
-      <div class="summary-row"><span>メール</span><strong>${escapeHTML(email)}</strong></div>
-    `;
-    $("completeMessage").textContent =
-      result.email_sent
-      ? "ご予約が確定しました。予約完了メールを送信しました。"
-      : "予約は確定しました。メール送信状況は確認できていません。";
-
-    $("completeSection").scrollIntoView({behavior:"smooth"});
-
-  }catch(error){
-    showNotice(error.message || "予約処理に失敗しました。");
-  }finally{
-    isSubmitting = false;
-    $("confirmButton").disabled = false;
-    $("confirmButton").textContent = "予約を確定する";
-  }
-}
-
-$("newBookingButton").addEventListener("click",()=>{
-  $("completeSection").classList.add("hidden");
-  $("bookingForm").classList.remove("hidden");
-  $("customerName").value = "";
-  $("customerEmail").value = "";
-  selectedTime = "";
-  selectedDate = today();
-  generateDates();
-  renderDate();
-  renderSlots();
-  clearNotice();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
-
-selectedDate = today();
-generateDates();
-renderDate();
-renderSlots();
+ const number="GS-"+Date.now().toString().slice(-10);
+ $("booking").style.display="none";
+ $("complete").style.display="block";
+ $("reservationNumber").textContent=number;
+ $("completeInfo").textContent=name+" 様 ／ "+date+" "+selected;
+ window.scrollTo(0,0);
+};
+drawSlots();
 </script>
 </body>
 </html>
